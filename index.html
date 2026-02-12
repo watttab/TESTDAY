@@ -34,12 +34,12 @@
         </div>
 
         <div class="space-y-4">
-            <div class="bg-blue-50 text-blue-800 p-3 rounded-lg text-sm font-medium border border-blue-100">
+            <div class="bg-purple-50 text-purple-800 p-3 rounded-lg text-sm font-medium border border-purple-100">
                 เป้าหมาย: 7-8 มีนาคม 2569<br>
-                <span id="daysLeftText" class="text-lg font-bold text-blue-600">กำลังคำนวณ...</span>
+                <span id="daysLeftText" class="text-lg font-bold text-purple-600">กำลังคำนวณ...</span>
             </div>
 
-            <button id="downloadBtn" onclick="downloadImage()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30">
+            <button id="downloadBtn" onclick="downloadImage()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-xl transition duration-200 flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
@@ -80,8 +80,8 @@
 
             // 1. วาดพื้นหลัง (Gradient)
             const gradient = ctx.createLinearGradient(0, 0, 0, height);
-            gradient.addColorStop(0, '#1e3a8a'); // ฟ้าเข้ม
-            gradient.addColorStop(1, '#3b82f6'); // ฟ้าสว่าง
+            gradient.addColorStop(0, '#4c1d95'); // สีม่วงเข้ม
+            gradient.addColorStop(1, '#db2777'); // สีชมพูบานเย็น
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, width, height);
 
@@ -131,17 +131,17 @@
             ctx.fill();
 
             // 4. ข้อความในกล่อง (ตัวเลขวัน)
-            ctx.fillStyle = '#1e40af';
+            ctx.fillStyle = '#6b21a8'; // เปลี่ยนคำว่า "เหลือเวลาอีก" เป็นสีม่วง
             ctx.font = '600 50px Kanit';
             ctx.fillText('เหลือเวลาอีก', width / 2, 470);
 
             if (daysLeft > 0) {
                 ctx.font = '800 180px Kanit';
-                ctx.fillStyle = '#ef4444'; // สีแดงกระตุ้น
+                ctx.fillStyle = '#ef4444'; // สีแดงกระตุ้น (คงไว้เพื่อดึงดูดสายตา)
                 ctx.fillText(daysLeft, width / 2, 630);
                 
                 ctx.font = '600 60px Kanit';
-                ctx.fillStyle = '#1e40af';
+                ctx.fillStyle = '#6b21a8'; // เปลี่ยนคำว่า "วัน" เป็นสีม่วง
                 ctx.fillText('วัน', width / 2, 700);
             } else if (daysLeft === 0) {
                 ctx.font = '800 100px Kanit';
